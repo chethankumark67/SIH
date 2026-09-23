@@ -22,11 +22,9 @@ export default async function HomePage() {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 text-ink-700">
         <div className="bg-white rounded-2xl p-6 shadow-card max-w-sm">
-          <div className="text-[16px] font-semibold text-ink-900">No seed data</div>
+          <div className="text-[16px] font-semibold text-ink-900">Demo data unavailable</div>
           <div className="text-[12px] text-ink-700 mt-2">
-            Run <code className="bg-ink-50 px-1 rounded">npx prisma db seed</code> in
-            the <code className="bg-ink-50 px-1 rounded">build/</code> folder to
-            populate the demo database, then refresh this page.
+            This demo is running without a database. Refresh the page to restore the built-in session data.
           </div>
         </div>
       </div>
