@@ -225,23 +225,27 @@ export function AppShell({
         name={session.role === "customer" ? customer.name : worker.name}
         subtitle={session.role === "customer" ? undefined : worker.cooperative}
       />
-      <div className="flex-1 flex flex-col min-h-0">
-        {session.role === "customer" ? renderCustomerBody() : renderWorkerBody()}
+      <div className="w-full border-b border-ink-100 bg-white">
+        <div className="w-full max-w-screen-xl mx-auto">
+          <BottomTabs
+            tabs={tabs}
+            active={tab}
+            onChange={(k) => {
+              setTab(k);
+              if (k === "home") setView({ kind: "home" });
+              if (k === "today") setView({ kind: "home" });
+              if (k === "browse") setView({ kind: "browse" });
+              if (k === "bookings") setView({ kind: "bookings" });
+              if (k === "earnings") setView({ kind: "home" });
+              if (k === "profile") setView({ kind: "profile" });
+              if (k === "jobs") setView({ kind: "browse" });
+            }}
+          />
+        </div>
       </div>
-      <BottomTabs
-        tabs={tabs}
-        active={tab}
-        onChange={(k) => {
-          setTab(k);
-          if (k === "home") setView({ kind: "home" });
-          if (k === "today") setView({ kind: "home" });
-          if (k === "browse") setView({ kind: "browse" });
-          if (k === "bookings") setView({ kind: "bookings" });
-          if (k === "earnings") setView({ kind: "home" });
-          if (k === "profile") setView({ kind: "profile" });
-          if (k === "jobs") setView({ kind: "browse" });
-        }}
-      />
+      <main className="w-full max-w-screen-xl mx-auto flex-1 flex flex-col min-h-[60vh]">
+        {session.role === "customer" ? renderCustomerBody() : renderWorkerBody()}
+      </main>
 
       <BookSheet open={!!bookTarget} onClose={() => setBookTarget(null)} worker={bookTarget} />
       <PostJobSheet open={postJobOpen} onClose={() => setPostJobOpen(false)} />
