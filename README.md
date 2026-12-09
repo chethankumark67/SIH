@@ -1,4 +1,4 @@
-# SahakarSeva
+# SahakarSeva (SIH)
 
 SahakarSeva is a Next.js demo application for a cooperative service marketplace that connects customers with verified workers. The app presents a mobile-first experience for two roles:
 
