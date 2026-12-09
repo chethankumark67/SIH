@@ -19,3 +19,17 @@ body {
   background:
     radial-gradient(120% 60% at 50% 0%, #f3f5f4 0%, #e6eae7 70%, #dde2dd 100%);
 }
+
+.auth-input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  background: transparent;
+  color: #263344;
+  font-size: 14px;
+}
+
+.auth-input::placeholder {
+  color: #8a93a0;
+  opacity: 1;
+}
